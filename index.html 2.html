@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สมุดรายรับรายจ่าย</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F2F5F3;--card:#fff;--ink:#16201C;--mute:#66726C;--line:#DDE4E0;--inc:#1F7A5C;--incbg:#DCEFE7;--exp:#B23A48;--expbg:#F6DFE2;--acc:#17392F;--accink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1613;--card:#18211D;--ink:#E8EFEB;--mute:#94A19A;--line:#2A3731;--inc:#5CC49C;--incbg:#1B3A2F;--exp:#EE7C89;--expbg:#40202A;--acc:#5CC49C;--accink:#0F1613;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1613;--card:#18211D;--ink:#E8EFEB;--mute:#94A19A;--line:#2A3731;--inc:#5CC49C;--incbg:#1B3A2F;--exp:#EE7C89;--expbg:#40202A;--acc:#5CC49C;--accink:#0F1613;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;padding-bottom:84px}
+main{max-width:520px;margin:0 auto;padding:16px}
+button,input,select{font:inherit;color:inherit}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;flex:1}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font-weight:500;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+input[type=month]{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px}
+.net{background:var(--acc);color:var(--accink);border-radius:18px;padding:20px;margin-bottom:12px}
+.net small{opacity:.8}.net b{display:block;font-size:34px;font-weight:600;line-height:1.2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.box small{color:var(--mute)}.box b{display:block;font-size:20px;font-weight:600}
+.inc{color:var(--inc)}.exp{color:var(--exp)}
+h2{font-size:16px;margin:18px 0 8px;font-weight:600}
+.bar{margin:10px 0}.bar div.l{display:flex;justify-content:space-between;font-size:14px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--exp);margin-top:4px}
+.bar i.g{background:var(--inc)}
+.note{font-size:14px;color:var(--mute);margin:8px 0}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.f input,.f select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px}
+.amt{font-size:28px;font-weight:600;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 13px;cursor:pointer}
+.chips button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.save{width:100%;margin-top:18px;border:0;border-radius:12px;padding:14px;background:var(--acc);color:var(--accink);font-weight:600;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row small{color:var(--mute);display:block}
+.row .r{text-align:right;white-space:nowrap}
+.row button{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:2px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:13px 4px;color:var(--mute);font-weight:500;cursor:pointer}
+nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--inc)}
+.sm{width:76px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px;margin:2px 0;text-align:right}
+.disp{text-align:center;margin:14px 0 8px}.disp small{color:var(--mute)}.disp b{display:block;font-size:44px;font-weight:600;line-height:1.1}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{border:1px solid var(--line);background:var(--card);border-radius:12px;height:52px;font-size:22px;cursor:pointer}.keys button:active{background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 2px;font-size:12px;cursor:pointer;line-height:1.3}.grid button span{display:block;font-size:24px}.grid button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.toast{background:var(--incbg);color:var(--inc);border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:500}
+.trend{display:flex;gap:6px}.trend>div{flex:1;text-align:center}.cols{height:90px;display:flex;align-items:flex-end;gap:2px;justify-content:center}.cols i{display:block;width:40%;max-width:14px;min-height:2px;border-radius:3px 3px 0 0;background:var(--exp)}.cols i.g{background:var(--inc)}.trend small{color:var(--mute);font-size:12px}
+.ci{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px}
+.b2{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer}
+.empty{text-align:center;color:var(--mute);padding:28px 8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--inc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var CATS={
+ personal:{inc:["เงินเดือน","รายได้เสริม","โบนัส/ของขวัญ","อื่น ๆ"],exp:["อาหาร","เดินทาง","ที่พัก/ค่าน้ำไฟ","สุขภาพ","ช้อปปิ้ง","บันเทิง","ผ่อนชำระ","อื่น ๆ"]},
+ biz:{inc:["ขายหน้าร้าน","เดลิเวอรี","ออเดอร์ล่วงหน้า/องค์กร","อื่น ๆ"],exp:["วัตถุดิบ","บรรจุภัณฑ์","ค่าแรง","แก๊ส/น้ำ/ไฟ","ค่าเช่า","ค่าส่ง/ค่าแพลตฟอร์ม","การตลาด","อื่น ๆ"]}};
+var COGS=["วัตถุดิบ","บรรจุภัณฑ์"];
+var S={menus:[],tx:[],mode:"personal",tab:"home",type:"exp",cat:"",month:"",del:""};
+var KEY="fin-v1";
+function today(){var d=new Date();return d.toISOString().slice(0,10)}
+S.month=today().slice(0,7);
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);S.tx=o.tx||[];S.menus=o.menus||[];S.mode=o.mode||"personal"}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({tx:S.tx,menus:S.menus,mode:S.mode}))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return Math.round(n).toLocaleString("th-TH")}
+function cur(){return S.tx.filter(function(t){return t.mode===S.mode&&t.date.slice(0,7)===S.month})}
+function sum(a){return a.reduce(function(s,t){return s+t.amt},0)}
+function bars(list,cls){var m={};list.forEach(function(t){m[t.cat]=(m[t.cat]||0)+t.amt});var tot=sum(list);
+ var ks=Object.keys(m).sort(function(a,b){return m[b]-m[a]});
+ return ks.map(function(k){var p=tot?m[k]/tot*100:0;return '<div class="bar"><div class="l"><span>'+esc(k)+'</span><span>'+fmt(m[k])+' บาท · '+Math.round(p)+'%</span></div><i class="'+cls+'" style="width:'+p+'%"></i></div>'}).join("")}
+function head(){return '<div class="top"><div class="seg"><button class="'+(S.mode==="personal"?"on":"")+'" onclick="setMode(\'personal\')">ส่วนตัว</button><button class="'+(S.mode==="biz"?"on":"")+'" onclick="setMode(\'biz\')">ร้านข้าวกล่อง</button></div><input type="month" value="'+S.month+'" onchange="S.month=this.value||S.month;draw()" aria-label="เลือกเดือน"></div>'}
+function home(){if(S.mode!=="biz")return homeP();
+ var L=cur(),I=L.filter(function(t){return t.type==="inc"}),E=L.filter(function(t){return t.type==="exp"});
+ var ti=sum(I),te=sum(E),net=S.mode==="biz"?I.reduce(function(s,t){return s+(t.profit||0)},0):ti-te,h=head();
+ if(S.mode==="biz")return bizHome(I,E,h,L);
+ h+='<div class="net"><small>'+(S.mode==="biz"?"กำไรรวมเดือนนี้":"เงินคงเหลือเดือนนี้")+'</small><b>'+(net<0?"−":"")+fmt(Math.abs(net))+' บาท</b></div>';
+ h+='<div class="two"><div class="box"><small>'+(S.mode==="biz"?"ยอดขายรวม (ราคา × จำนวน)":"รายรับ")+'</small><b class="inc">'+fmt(ti)+'</b></div><div class="box"><small>'+(S.mode==="biz"?"รายจ่ายรวม (ไม่นำมาหัก)":"รายจ่าย")+'</small><b class="exp">'+fmt(te)+'</b></div></div>';
+ if(!L.length)return h+'<div class="empty">ยังไม่มีรายการในเดือนนี้<br>แตะ “เพิ่ม” ด้านล่างเพื่อเริ่มบันทึก</div>';
+ if(S.mode==="biz"){h+=bizSum(I,E,ti);}else if(0){
+  var boxes=I.reduce(function(s,t){return s+(t.qty||0)},0),cogs=sum(E.filter(function(t){return COGS.indexOf(t.cat)>=0}));
+  h+='<div class="two"><div class="box"><small>ต้นทุนอาหาร+กล่อง</small><b>'+(ti?Math.round(cogs/ti*100):0)+'% ของยอดขาย</b></div><div class="box"><small>ขายเฉลี่ยต่อกล่อง</small><b>'+(boxes?fmt(sum(I.filter(function(t){return t.qty}))/boxes):"-")+(boxes?" บาท":"")+'</b></div></div>';
+  h+='<p class="note">ต้นทุนอาหารและบรรจุภัณฑ์ของร้านข้าวกล่องมักอยู่ราว 35–45% ของยอดขาย ใช้เป็นเกณฑ์ดูคร่าว ๆ ได้</p>';
+ }else{
+  h+='<p class="note">อัตราออม: '+(ti?Math.round(net/ti*100):0)+'% ของรายรับ</p>';
+ }
+ if(E.length)h+='<h2>รายจ่ายแยกหมวด</h2>'+bars(E,"");
+ if(I.length)h+='<h2>รายรับแยกหมวด</h2>'+bars(I,"g");
+ return h}
+function add(){if(S.mode!=="biz")return addP();if(S.mode==="biz"&&S.type==="inc")return addBiz();
+ var cs=CATS[S.mode][S.type];if(cs.indexOf(S.cat)<0)S.cat=cs[0];
+ var h=head()+'<div class="f"><div class="seg"><button class="'+(S.type==="exp"?"on":"")+'" onclick="setType(\'exp\')">รายจ่าย</button><button class="'+(S.type==="inc"?"on":"")+'" onclick="setType(\'inc\')">รายรับ</button></div>';
+ h+='<label for="amt">จำนวนเงิน (บาท)</label><input id="amt" class="amt" type="number" inputmode="decimal" placeholder="0" min="0">';
+ h+='<label>หมวดหมู่</label><div class="chips">'+cs.map(function(c,i){return '<button class="'+(c===S.cat?"on":"")+'" onclick="S.cat=CATS[S.mode][S.type]['+i+'];keep();draw()">'+c+'</button>'}).join("")+'</div>';
+ if(S.mode==="biz"&&S.type==="inc")h+='<label for="qty">จำนวนกล่องที่ขาย (ไม่ใส่ก็ได้)</label><input id="qty" type="number" inputmode="numeric" placeholder="เช่น 60" min="0">';
+ h+='<label for="dt">วันที่</label><input id="dt" type="date" value="'+(S.date||today())+'"><label for="nt">บันทึกเพิ่มเติม</label><input id="nt" type="text" placeholder="เช่น ซื้อหมูที่ตลาด" value="'+esc(S.note||"")+'">';
+ h+='<button class="save" onclick="addTx()">บันทึกรายการ</button></div>';return h}
+function keep(){S.date=$("dt")?$("dt").value:S.date;S.note=$("nt")?$("nt").value:S.note;S.amtv=$("amt")?$("amt").value:S.amtv}
+function list(){
+ var L=cur().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id});
+ var h=head();if(!L.length)return h+'<div class="empty">ยังไม่มีรายการในเดือนนี้</div>';
+ return h+L.map(function(t){var d=t.date.slice(8)+"/"+t.date.slice(5,7);
+  return '<div class="row"><div><b>'+esc(t.menu||t.cat)+'</b><small>'+d+(t.note?" · "+esc(t.note):"")+(t.wallet?" · "+esc(t.wallet):"")+(t.qty?" · "+t.qty+(t.price?" × "+fmt(t.price):" กล่อง")+(t.profit?" · กำไร ~"+fmt(t.profit):""):"")+'</small></div><div class="r"><b class="'+t.type+'">'+(t.type==="inc"?"+":"−")+fmt(t.amt)+'</b><br>'+(S.del===t.id?'<button onclick="del('+t.id+')" style="color:var(--exp)">ยืนยันลบ</button>':'<button onclick="S.del='+t.id+';draw()">ลบ</button>')+'</div></div>'}).join("")}
+function bizHome(I,E,h,L){var te=sum(E),ti=sum(I),pf=0,bx=0,m={};
+ I.forEach(function(t){pf+=t.profit||0;bx+=t.qty||0;if(t.menu){var o=m[t.menu]||(m[t.menu]={q:0,s:0,p:0});o.q+=t.qty||0;o.s+=t.amt;o.p+=t.profit||0}});
+ h+='<div class="net"><small>กำไรรวมเดือนนี้ (ราคาขาย × กำไร % × จำนวนกล่อง)</small><b>'+fmt(pf)+' บาท</b></div>';
+ h+='<div class="two"><div class="box"><small>ยอดขายรวม (ราคา × จำนวน)</small><b class="inc">'+fmt(ti)+'</b></div><div class="box"><small>จำนวนกล่องที่ขาย</small><b>'+fmt(bx)+' กล่อง</b></div></div>';
+ h+='<div class="box"><small>รายจ่ายรวม (แสดงแยก ไม่นำมาหักจากกำไร)</small><b class="exp">'+fmt(te)+' บาท</b></div>';
+ if(!L.length)return h+'<div class="empty">ยังไม่มีรายการในเดือนนี้<br>แตะ “บันทึกขาย” ด้านล่างเพื่อเริ่มบันทึก</div>';
+ var ks=Object.keys(m).sort(function(a,b){return m[b].p-m[a].p});
+ if(ks.length){h+='<h2>กำไรรวมแยกเมนู</h2>';var mx=m[ks[0]].p||1;ks.forEach(function(k){var o=m[k];h+='<div class="bar"><div class="l"><span>'+esc(k)+' · '+fmt(o.q)+' กล่อง · ขาย '+fmt(o.s)+'</span><span>กำไร '+fmt(o.p)+' บาท</span></div><i class="g" style="width:'+(o.p/mx*100)+'%"></i></div>'})}
+ if(E.length)h+='<h2>รายจ่ายแยกหมวด</h2>'+bars(E,"");
+ if(I.length)h+='<h2>ยอดขายแยกช่องทาง</h2>'+bars(I,"g");
+ return h}
+function bizSum(I,E,ti){var te=sum(E),ep=0,bx=0,m={};
+ I.forEach(function(t){ep+=t.profit||0;bx+=t.qty||0;if(t.menu){var o=m[t.menu]||(m[t.menu]={q:0,s:0,p:0});o.q+=t.qty;o.s+=t.amt;o.p+=t.profit||0}});
+ var act=ti-te,h='<div class="two"><div class="box"><small>จำนวนกล่องรวม</small><b>'+fmt(bx)+' กล่อง</b></div><div class="box"><small>ขายเฉลี่ยต่อกล่อง</small><b>'+(bx?fmt(ti/bx)+' บาท':'-')+'</b></div></div>';
+ h+='<p class="note">กำไรรวมคิดจากราคาขาย × กำไร % ของแต่ละเมนู ส่วนรายจ่ายแสดงแยกและไม่นำมาหัก</p>';
+ var ks=Object.keys(m).sort(function(a,b){return m[b].p-m[a].p});
+ if(ks.length){h+='<h2>กำไรรวมแยกเมนู</h2>';var mx=m[ks[0]].p||1;ks.forEach(function(k){var o=m[k];h+='<div class="bar"><div class="l"><span>'+esc(k)+' · '+fmt(o.q)+' กล่อง</span><span>'+fmt(o.p)+' บาท</span></div><i class="g" style="width:'+(o.p/mx*100)+'%"></i></div>'})}
+ return h}
+function addBiz(){var h=head()+'<div class="f"><div class="seg"><button onclick="setType(\'exp\')">รายจ่าย</button><button class="on">รายรับ (ขายข้าวกล่อง)</button></div>';
+ h+='<label for="mn">เมนู</label><select id="mn" onchange="pick()"><option value="">เลือกเมนู</option>'+S.menus.map(function(m){return '<option value="'+esc(m.name)+'">'+esc(m.name)+' · กำไร '+m.margin+'% · '+fmt(m.price*m.margin/100)+' บาท</option>'}).join("")+'</select>'+(S.menus.length?'':'<p class="note">ยังไม่มีเมนู เพิ่มได้ที่แท็บ เมนู</p>');
+ h+='<div class="two"><div><label for="pr">ราคาขาย/กล่อง (บาท)</label><input id="pr" type="number" inputmode="decimal" min="0" oninput="pv()"></div><div><label for="qt">จำนวนกล่อง</label><input id="qt" type="number" inputmode="numeric" min="0" oninput="pv()"></div></div>';
+ h+='<label for="mg">กำไร % ของราคาขาย</label><input id="mg" type="number" inputmode="decimal" value="35" min="0" max="100" oninput="pv()">';
+ h+='<p class="note" id="pf"></p>';
+ h+='<label for="ch">ช่องทางขาย</label><select id="ch">'+CATS.biz.inc.map(function(c){return '<option>'+c+'</option>'}).join("")+'</select>';
+ h+='<label for="dt">วันที่</label><input id="dt" type="date" value="'+(S.date||today())+'"><label for="nt">บันทึกเพิ่มเติม</label><input id="nt" type="text" value="'+esc(S.note||"")+'"><button class="save" onclick="addBizTx()">บันทึกยอดขาย</button></div>';return h}
+function pick(){var n=$("mn").value.trim(),m=S.menus.filter(function(x){return x.name===n})[0];if(m){$("pr").value=m.price;$("mg").value=m.margin}pv()}
+function pv(){var p=parseFloat($("pr").value)||0,g=parseFloat($("mg").value);if(isNaN(g))g=35;$("pf").textContent=p?"กำไรต่อกล่อง "+fmt(p*g/100)+" บาท":""}
+function addBizTx(){var n=$("mn").value.trim(),p=parseFloat($("pr").value),q=parseInt($("qt").value,10),g=parseFloat($("mg").value);if(isNaN(g))g=35;
+ if(!n){$("mn").focus();return}if(!(p>0)){$("pr").focus();return}if(!(q>0)){$("qt").focus();return}
+ var a=p*q,d=$("dt").value||today();
+ if(!S.menus.some(function(m){return m.name===n}))S.menus.push({id:Date.now(),name:n,price:p,margin:g});
+ S.tx.push({id:Date.now()+1,mode:"biz",type:"inc",cat:$("ch").value,menu:n,price:p,qty:q,amt:a,profit:a*g/100,margin:g,date:d,note:$("nt").value.trim()});
+ S.month=d.slice(0,7);S.date="";S.note="";save();S.tab="list";draw()}
+function menus(){var h='<div class="top"><div class="seg"><button class="on">เมนูของร้าน</button></div></div><div class="f"><label for="nm">ชื่อเมนูใหม่</label><input id="nm" placeholder="เช่น ข้าวผัดกะเพรา"><div class="two"><div><label for="np">ราคา/กล่อง</label><input id="np" type="number" inputmode="decimal" min="0"></div><div><label for="ng">กำไร %</label><input id="ng" type="number" inputmode="decimal" value="35"></div></div><button class="save" onclick="addMenu()">เพิ่มเมนู</button></div><h2>เมนูทั้งหมด ('+S.menus.length+')</h2><p class="note">การแก้ราคาหรือกำไร % มีผลกับยอดขายครั้งต่อไป รายการที่บันทึกไปแล้วไม่เปลี่ยน</p>';
+ if(!S.menus.length)h+='<div class="empty">ยังไม่มีเมนู เพิ่มด้านบนก่อน แล้วเลือกเมนูตอนบันทึกขาย</div>';
+ S.menus.forEach(function(m){h+='<div class="row"><div><b>'+esc(m.name)+'</b><small id="mi'+m.id+'">'+mtxt(m)+'</small></div><div class="r"><input class="sm" type="number" value="'+m.price+'" aria-label="ราคา" onchange="upMenu('+m.id+',\'price\',this.value)"> บาท<br><input class="sm" type="number" value="'+m.margin+'" aria-label="กำไร" onchange="upMenu('+m.id+',\'margin\',this.value)"> %<br>'+(S.del===m.id?'<button onclick="delMenu('+m.id+')" style="color:var(--exp)">ยืนยันลบ</button>':'<button onclick="S.del='+m.id+';draw()">ลบเมนู</button>')+'</div></div>'});
+ return h}
+function addMenu(){var n=$("nm").value.trim(),p=parseFloat($("np").value),g=parseFloat($("ng").value);if(isNaN(g))g=35;if(!n){$("nm").focus();return}if(!(p>0)){$("np").focus();return}
+ if(S.menus.some(function(m){return m.name===n})){$("nm").focus();return}
+ S.menus.push({id:Date.now(),name:n,price:p,margin:g});save();draw()}
+function mtxt(m){return "ต้นทุน "+fmt(m.cost!=null?m.cost:m.price*(1-m.margin/100))+" บาท"+(m.cost!=null?" (ต้นทุนจริง)":"")+" · กำไร "+Math.round(m.margin*10)/10+"% · "+fmt(m.price*m.margin/100)+" บาท/กล่อง"}
+function upMenu(id,f,v){var x=parseFloat(v);if(isNaN(x))return;var rd=0;S.menus.forEach(function(m){if(m.id===id){m[f]=x;if(m.cost!=null){if(f==="price"&&x>0){m.margin=Math.round((x-m.cost)/x*10000)/100;rd=1}if(f==="margin")m.cost=m.price*(1-x/100)}var e=$("mi"+id);if(e)e.textContent=mtxt(m)}});save();if(rd)draw()}
+function delMenu(id){S.menus=S.menus.filter(function(m){return m.id!==id});S.del="";save();draw()}
+var EM={"อาหาร":"🍜","เดินทาง":"🚌","ที่พัก/ค่าน้ำไฟ":"🏠","สุขภาพ":"💊","ช้อปปิ้ง":"🛍️","บันเทิง":"🎬","ผ่อนชำระ":"💳","อื่น ๆ":"📦","เงินเดือน":"💼","รายได้เสริม":"✨","โบนัส/ของขวัญ":"🎁"};
+function em(c){return EM[c]||"📦"}
+var MN=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+var P={type:"exp",amt:"",cat:"",wallet:"",note:"",date:"",toast:"",q:[]};
+var W={bud:{},goals:[],rec:[],wallets:["เงินสด","ธนาคาร","บัตรเครดิต"]};
+try{var rw=localStorage.getItem("fin-p1");if(rw){var qq=JSON.parse(rw);W.bud=qq.bud||{};W.goals=qq.goals||[];W.rec=qq.rec||[];W.wallets=qq.wallets||W.wallets}}catch(e){}
+function sw(){try{localStorage.setItem("fin-p1",JSON.stringify(W))}catch(e){}}
+function nm(m){var y=+m.slice(0,4),o=+m.slice(5)+1;if(o>12){o=1;y++}return y+"-"+("0"+o).slice(-2)}
+function pm(m){var y=+m.slice(0,4),o=+m.slice(5)-1;if(o<1){o=12;y--}return y+"-"+("0"+o).slice(-2)}
+function applyRec(){var n=today(),cm=n.slice(0,7),ch=0;W.rec.forEach(function(r){var m=r.last;while(m<cm){m=nm(m);var d=m+"-"+("0"+Math.min(r.day,28)).slice(-2);if(d>n)break;S.tx.push({id:Date.now()+Math.floor(Math.random()*1e6),mode:"personal",type:r.type,cat:r.cat,amt:r.amt,date:d,note:r.note||"",wallet:r.wallet,qty:0});r.last=m;ch=1}});if(ch){save();sw()}}
+function quick(){var c={};S.tx.forEach(function(t){if(t.mode==="personal"&&t.type===P.type){var k=t.cat+"|"+t.amt+"|"+(t.note||"");var o=c[k]||(c[k]={n:0,t:t});o.n++}});return Object.keys(c).map(function(k){return c[k]}).filter(function(o){return o.n>1}).sort(function(a,b){return b.n-a.n}).slice(0,5)}
+function addP(){var cs=CATS.personal[P.type];if(cs.indexOf(P.cat)<0)P.cat=cs[0];if(W.wallets.indexOf(P.wallet)<0)P.wallet=W.wallets[0]||"";P.q=quick();
+ var h=head()+'<div class="f"><div class="seg"><button class="'+(P.type==="exp"?"on":"")+'" onclick="pT(\'exp\')">รายจ่าย</button><button class="'+(P.type==="inc"?"on":"")+'" onclick="pT(\'inc\')">รายรับ</button></div>';
+ if(P.toast)h+='<div class="toast">'+P.toast+'</div>';
+ if(P.q.length)h+='<label>ปุ่มลัด (แตะเพื่อบันทึกทันที)</label><div class="chips">'+P.q.map(function(o,i){return '<button onclick="pQ('+i+')">'+em(o.t.cat)+' '+esc(o.t.note||o.t.cat)+' '+fmt(o.t.amt)+'</button>'}).join("")+'</div>';
+ h+='<div class="disp"><small>บาท</small><b id="pa">'+(P.amt||"0")+'</b></div><div class="keys">'+["1","2","3","4","5","6","7","8","9",".","0","b"].map(function(k){return '<button onclick="pK(\''+k+'\')" aria-label="'+(k==="b"?"ลบ":k)+'">'+(k==="b"?"⌫":k)+'</button>'}).join("")+'</div>';
+ h+='<label>หมวดหมู่</label><div class="grid">'+cs.map(function(c,i){return '<button class="'+(c===P.cat?"on":"")+'" onclick="P.cat=CATS.personal[P.type]['+i+'];draw()"><span>'+em(c)+'</span>'+c+'</button>'}).join("")+'</div>';
+ h+='<label>กระเป๋าเงิน</label><div class="chips">'+W.wallets.map(function(w,i){return '<button class="'+(w===P.wallet?"on":"")+'" onclick="P.wallet=W.wallets['+i+'];draw()">'+esc(w)+'</button>'}).join("")+'</div>';
+ h+='<div class="two"><div><label for="pd">วันที่</label><input id="pd" type="date" value="'+(P.date||today())+'" onchange="P.date=this.value"></div><div><label for="pn">บันทึก</label><input id="pn" value="'+esc(P.note)+'" oninput="P.note=this.value" placeholder="เช่น กาแฟ"></div></div><button class="save" onclick="pS()">บันทึก</button></div>';return h}
+function pT(t){P.type=t;P.cat="";P.toast="";draw()}
+function pK(k){if(k==="b")P.amt=P.amt.slice(0,-1);else if(k==="."&&(P.amt.indexOf(".")>=0||!P.amt))P.amt=P.amt||"0.";else if(P.amt.length<9)P.amt+=k;$("pa").textContent=P.amt||"0"}
+function pS(){var a=parseFloat(P.amt);if(!(a>0)){$("pa").textContent="ใส่จำนวนเงิน";return}pAdd(P.cat,a,P.note.trim(),P.wallet)}
+function pQ(i){var t=P.q[i].t;pAdd(t.cat,t.amt,t.note||"",t.wallet||P.wallet)}
+function pAdd(c,a,n,w){var d=P.date||today();S.tx.push({id:Date.now(),mode:"personal",type:P.type,cat:c,amt:a,date:d,note:n,wallet:w,qty:0});S.month=d.slice(0,7);save();
+ var m=' · '+(P.type==="exp"?'-':'+')+fmt(a)+' บาท';if(P.type==="exp"&&W.bud[c]>0){var s=sum(cur().filter(function(t){return t.type==="exp"&&t.cat===c})),r=W.bud[c]-s;m+=r>=0?' · เหลืองบ'+esc(c)+' '+fmt(r):' · เกินงบ'+esc(c)+' '+fmt(-r)}
+ P.toast='บันทึกแล้ว ✓ '+em(c)+' '+esc(c)+m;P.amt="";P.note="";draw()}
+function trend(){var ms=[],m=S.month;for(var i=0;i<6;i++){ms.unshift(m);m=pm(m)}
+ var d=ms.map(function(m){var a=0,b=0;S.tx.forEach(function(t){if(t.mode==="personal"&&t.date.slice(0,7)===m){if(t.type==="inc")a+=t.amt;else b+=t.amt}});return[m,a,b]});
+ var mx=Math.max.apply(null,d.map(function(x){return Math.max(x[1],x[2])}))||1;
+ return '<div class="trend">'+d.map(function(x){return '<div><div class="cols"><i class="g" style="height:'+x[1]/mx*100+'%"></i><i style="height:'+x[2]/mx*100+'%"></i></div><small>'+MN[+x[0].slice(5)-1]+'</small></div>'}).join("")+'</div><p class="note"><span class="inc">■</span> รายรับ <span class="exp">■</span> รายจ่าย</p>'}
+function homeP(){var L=cur(),I=L.filter(function(t){return t.type==="inc"}),E=L.filter(function(t){return t.type==="exp"}),ti=sum(I),te=sum(E),net=ti-te,h=head();
+ h+='<div class="net"><small>เงินคงเหลือเดือนนี้'+(ti?' · ออม '+Math.round(net/ti*100)+'%':'')+'</small><b>'+(net<0?"−":"")+fmt(Math.abs(net))+' บาท</b></div>';
+ h+='<div class="two"><div class="box"><small>รายรับ</small><b class="inc">'+fmt(ti)+'</b></div><div class="box"><small>รายจ่าย</small><b class="exp">'+fmt(te)+'</b></div></div>';
+ var bl=CATS.personal.exp.filter(function(c){return W.bud[c]>0});
+ if(bl.length)h+='<h2>งบรายเดือน</h2>'+bl.map(function(c){var s=sum(E.filter(function(t){return t.cat===c})),b=W.bud[c],p=s/b*100;return '<div class="bar"><div class="l"><span>'+em(c)+' '+esc(c)+'</span><span class="'+(p>100?"exp":"")+'">'+fmt(s)+' / '+fmt(b)+(p>100?' · เกินงบ':p>=80?' · ใกล้เกิน':'')+'</span></div><i style="width:'+Math.min(p,100)+'%;background:'+(p>100?"var(--exp)":p>=80?"#D9A441":"var(--inc)")+'"></i></div>'}).join("");
+ if(W.goals.length)h+='<h2>เป้าหมายออมเงิน</h2>'+W.goals.map(function(g){var p=Math.min(g.saved/g.target*100,100);return '<div class="bar"><div class="l"><span>'+esc(g.name)+'</span><span>'+fmt(g.saved)+' / '+fmt(g.target)+'</span></div><i class="g" style="width:'+p+'%"></i></div>'}).join("");
+ h+='<h2>กระเป๋าเงิน (ยอดสะสม)</h2><div class="two">'+W.wallets.map(function(w){var b=0;S.tx.forEach(function(t){if(t.mode==="personal"&&t.wallet===w)b+=t.type==="inc"?t.amt:-t.amt});return '<div class="box"><small>'+esc(w)+'</small><b class="'+(b<0?"exp":"")+'">'+(b<0?"−":"")+fmt(Math.abs(b))+'</b></div>'}).join("")+'</div><p class="note">นับเฉพาะรายการที่ระบุกระเป๋า</p>';
+ h+='<h2>แนวโน้ม 6 เดือน</h2>'+trend();
+ if(E.length)h+='<h2>รายจ่ายแยกหมวด</h2>'+bars(E,"");
+ if(I.length)h+='<h2>รายรับแยกหมวด</h2>'+bars(I,"g");
+ if(!L.length)h+='<div class="empty">ยังไม่มีรายการในเดือนนี้ แตะ “เพิ่ม” เพื่อเริ่ม</div>';
+ return h}
+function plan(){var h='<div class="top"><div class="seg"><button class="on">แผนการเงิน</button></div></div><h2>งบรายเดือนต่อหมวด</h2><p class="note">ใส่ยอดต่อเดือน เว้นว่าง = ไม่ตั้งงบ แจ้งเตือนเมื่อใกล้เกิน 80%</p>';
+ CATS.personal.exp.forEach(function(c){h+='<div class="row"><div>'+em(c)+' '+esc(c)+'</div><div class="r"><input class="sm" type="number" inputmode="decimal" value="'+(W.bud[c]||"")+'" placeholder="0" aria-label="งบ '+esc(c)+'" onchange="W.bud[\''+c+'\']=parseFloat(this.value)||0;sw()"> บาท</div></div>'});
+ h+='<h2>เป้าหมายออมเงิน</h2><div class="f"><div class="two"><div><label for="gn">ชื่อเป้าหมาย</label><input id="gn" placeholder="เช่น เที่ยวญี่ปุ่น"></div><div><label for="gt">เป้า (บาท)</label><input id="gt" type="number" inputmode="decimal"></div></div><button class="save" style="margin-top:8px" onclick="gA()">เพิ่มเป้าหมาย</button></div>';
+ W.goals.forEach(function(g){var p=Math.min(g.saved/g.target*100,100);h+='<div class="box" style="margin-top:10px"><b>'+esc(g.name)+'</b><div class="bar"><div class="l"><span>'+fmt(g.saved)+' / '+fmt(g.target)+' บาท</span><span>'+Math.round(p)+'%</span></div><i class="g" style="width:'+p+'%"></i></div><div class="top" style="margin:8px 0 0"><input class="sm" id="gs'+g.id+'" type="number" inputmode="decimal" placeholder="จำนวนที่ออม" style="flex:1;width:auto;text-align:left"><button class="b2" onclick="gD('+g.id+')">ออมเพิ่ม</button>'+(S.del===g.id?'<button class="b2" style="color:var(--exp)" onclick="gX('+g.id+')">ยืนยันลบ</button>':'<button class="b2" onclick="S.del='+g.id+';draw()">ลบ</button>')+'</div></div>'});
+ h+='<h2>รายการประจำ (ลงอัตโนมัติทุกเดือน)</h2><div class="f"><label for="rc">หมวด</label><select id="rc">'+CATS.personal.exp.map(function(c){return '<option value="exp:'+c+'">จ่าย · '+c+'</option>'}).join("")+CATS.personal.inc.map(function(c){return '<option value="inc:'+c+'">รับ · '+c+'</option>'}).join("")+'</select><div class="two"><div><label for="ra">จำนวนเงิน</label><input id="ra" type="number" inputmode="decimal"></div><div><label for="rd">ทุกวันที่ (1-28)</label><input id="rd" type="number" inputmode="numeric" min="1" max="28" value="1"></div></div><label for="rn">ชื่อรายการ</label><input id="rn" placeholder="เช่น ค่าเช่าห้อง"><button class="save" style="margin-top:10px" onclick="rA()">เพิ่มรายการประจำ</button></div>';
+ W.rec.forEach(function(r){h+='<div class="row"><div><b>'+em(r.cat)+' '+esc(r.note||r.cat)+'</b><small>'+(r.type==="inc"?"รับ":"จ่าย")+' '+fmt(r.amt)+' บาท · ทุกวันที่ '+r.day+'</small></div><div class="r">'+(S.del===r.id?'<button onclick="rX('+r.id+')" style="color:var(--exp)">ยืนยันลบ</button>':'<button onclick="S.del='+r.id+';draw()">ลบ</button>')+'</div></div>'});
+ h+='<h2>กระเป๋าเงิน</h2><div class="f"><div class="top"><input id="wn" placeholder="ชื่อกระเป๋า เช่น พร้อมเพย์" style="flex:1"><button class="b2" onclick="wA()">เพิ่ม</button></div></div><div class="chips" style="margin-top:8px">'+W.wallets.map(function(w,i){return S.del==="w"+i?'<button style="color:var(--exp)" onclick="wX('+i+')">ยืนยันลบ '+esc(w)+'</button>':'<button onclick="S.del=\'w'+i+'\';draw()">'+esc(w)+' ✕</button>'}).join("")+'</div>';
+ return h}
+function gA(){var n=$("gn").value.trim(),t=parseFloat($("gt").value);if(!n){$("gn").focus();return}if(!(t>0)){$("gt").focus();return}W.goals.push({id:Date.now(),name:n,target:t,saved:0});sw();draw()}
+function gD(id){var v=parseFloat($("gs"+id).value);if(!(v>0))return;W.goals.forEach(function(g){if(g.id===id)g.saved+=v});sw();draw()}
+function gX(id){W.goals=W.goals.filter(function(g){return g.id!==id});S.del="";sw();draw()}
+function rA(){var v=$("rc").value.split(":"),a=parseFloat($("ra").value),d=parseInt($("rd").value,10);if(!(a>0)){$("ra").focus();return}if(!(d>=1&&d<=28))d=1;
+ W.rec.push({id:Date.now(),type:v[0],cat:v[1],amt:a,day:d,note:$("rn").value.trim(),wallet:W.wallets[0]||"",last:pm(today().slice(0,7))});sw();applyRec();draw()}
+function rX(id){W.rec=W.rec.filter(function(r){return r.id!==id});S.del="";sw();draw()}
+function wA(){var n=$("wn").value.trim();if(!n||W.wallets.indexOf(n)>=0)return;W.wallets.push(n);sw();draw()}
+function wX(i){W.wallets.splice(i,1);S.del="";sw();draw()}
+var C={mid:0,tg:35};
+function f2(n){return(Math.round(n*100)/100).toLocaleString("th-TH")}
+function cm(){var m=S.menus.filter(function(x){return x.id===C.mid})[0];if(!m&&S.menus.length){m=S.menus[0];C.mid=m.id}if(m&&!m.rc)m.rc={ings:[],pack:0,labor:0,fuel:0,manual:0};return m}
+function ibuy(x){var ck=x.ck>0?x.ck:100,ls=x.ls>0&&x.ls<100?x.ls:0,t=(x.basis==="c"?x.uq/(ck/100):x.uq)/(1-ls/100);return x.y>0?t/(x.y/100):0}
+function icw(x){var ck=x.ck>0?x.ck:100;return x.basis==="c"?x.uq:x.uq*ck/100}
+function ilc(x){return x.bq>0?ibuy(x)*(x.bp/x.bq):0}
+function lnote(x){var b=ibuy(x),w=icw(x),u=x.u||"";return "ซื้อดิบ "+f2(b)+" "+u+" · สุกในกล่อง "+f2(w)+" "+u+(w>0?" · "+f2(ilc(x)/w)+" บาท/"+u+"สุก":"")}
+function rcT(m){var r=m.rc,ing=0;r.ings.forEach(function(x){ing+=ilc(x)});var tot=ing+(r.pack||0)+(r.labor||0)+(r.fuel||0);return{ing:ing,tot:tot,used:r.manual>0?r.manual:tot}}
+function rcU(){var m=cm();if(!m)return;var t=rcT(m),pf=m.price-t.used,mg=m.price>0?pf/m.price*100:0;
+ m.rc.ings.forEach(function(x,i){var e=$("lc"+i);if(e)e.textContent=f2(ilc(x))+" บาท";var q=$("ln"+i);if(q)q.textContent=lnote(x)});var po=$("plout");if(po)po.innerHTML=planOut();
+ function s(id,v){var e=$(id);if(e)e.textContent=v}
+ s("s-used",f2(t.used)+" บาท");s("s-ing",f2(t.ing));s("s-tot",f2(t.tot));s("s-pf",(pf<0?"−":"")+f2(Math.abs(pf)));s("s-mg",Math.round(mg*10)/10+"%");s("s-sug",C.tg<100?f2(t.used/(1-C.tg/100))+" บาท":"-");s("cmsg","")}
+function fld(l,v,i,f,tx){return '<div><label>'+l+'</label><input class="ci" '+(tx?'':'type="number" inputmode="decimal" ')+'value="'+esc(v)+'" onchange="rcS('+i+',\''+f+'\',this.value,'+(tx?0:1)+')"></div>'}
+function costs(){var h='<div class="top"><div class="seg"><button class="on">คำนวณต้นทุนต่อกล่อง</button></div></div>';
+ if(!S.menus.length)return h+'<div class="empty">ยังไม่มีเมนู ไปเพิ่มที่แท็บเมนูก่อน แล้วกลับมาคำนวณต้นทุน</div>';
+ var m=cm(),r=m.rc,t=rcT(m),pf=m.price-t.used;
+ h+='<div class="f"><label for="cmn">เลือกเมนู</label><select id="cmn" onchange="C.mid=+this.value;draw()">'+S.menus.map(function(x){return '<option value="'+x.id+'"'+(x.id===m.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join("")+'</select><label for="cpr">ราคาขาย/กล่อง (บาท)</label><input id="cpr" type="number" inputmode="decimal" value="'+m.price+'" onchange="rcP(this.value)"></div>';
+ h+='<h2>วัตถุดิบ</h2><p class="note">ใส่ราคาที่ซื้อมา และยีลด์ (% ที่ใช้ได้จริงหลังตัด เลาะ หรือสุก) ระบบหาต้นทุนต่อกล่องให้ เช่น หมู 1,000 กรัม ราคา 180 ยีลด์ 85% ใช้ 80 กรัม/กล่อง</p>';
+ r.ings.forEach(function(x,i){h+='<div class="box" style="margin-bottom:10px"><div class="top" style="margin:0 0 6px"><input class="ci" style="flex:1" placeholder="ชื่อวัตถุดิบ เช่น สันคอหมู" value="'+esc(x.n)+'" onchange="rcS('+i+',\'n\',this.value,0)">'+(S.del==="i"+i?'<button class="b2" style="color:var(--exp)" onclick="rcD('+i+')">ยืนยันลบ</button>':'<button class="b2" onclick="S.del=\'i'+i+'\';draw()">ลบ</button>')+'</div><div class="two">'+fld("ซื้อมา (จำนวน)",x.bq,i,"bq")+fld("หน่วย",x.u,i,"u",1)+fld("ราคาที่ซื้อ (บาท)",x.bp,i,"bp")+fld("ยีลด์ตัดแต่ง (%)",x.y,i,"y")+fld("ยีลด์หลังสุก (%)",x.ck||100,i,"ck")+fld("สูญเสียตอนตัก (%)",x.ls||0,i,"ls")+'<div><label>กรอกน้ำหนักเป็น</label><select class="ci" onchange="rcS('+i+',\'basis\',this.value,0)"><option value="r"'+(x.basis==="c"?"":" selected")+'>ดิบ (ตัดแต่งแล้ว)</option><option value="c"'+(x.basis==="c"?" selected":"")+'>สุกแล้ว</option></select></div>'+fld("น้ำหนักต่อกล่อง (หน่วยเดียวกัน)",x.uq,i,"uq")+'<div><label>ต้นทุนต่อกล่อง</label><b id="lc'+i+'">'+f2(ilc(x))+' บาท</b></div><div style="grid-column:1/-1"><small id="ln'+i+'">'+esc(lnote(x))+'</small></div></div></div>'});
+ h+='<button class="b2" onclick="rcA()">+ เพิ่มวัตถุดิบ</button>';
+ h+='<h2>ต้นทุนอื่นต่อกล่อง (บาท)</h2><div class="two"><div><label>บรรจุภัณฑ์ (กล่อง ถุง ช้อน)</label><input class="ci" type="number" inputmode="decimal" value="'+(r.pack||"")+'" onchange="rcO(\'pack\',this.value)"></div><div><label>ค่าแรง</label><input class="ci" type="number" inputmode="decimal" value="'+(r.labor||"")+'" onchange="rcO(\'labor\',this.value)"></div><div><label>แก๊ส/ไฟ/น้ำ</label><input class="ci" type="number" inputmode="decimal" value="'+(r.fuel||"")+'" onchange="rcO(\'fuel\',this.value)"></div><div><label>ตั้งต้นทุนเอง (บาท/กล่อง)</label><input class="ci" type="number" inputmode="decimal" value="'+(r.manual||"")+'" onchange="rcO(\'manual\',this.value)"></div></div><p class="note">ใส่ช่อง “ตั้งต้นทุนเอง” เมื่ออยากใช้ตัวเลขของคุณเอง ระบบจะใช้ค่านี้แทนที่คำนวณได้</p>';
+ h+='<div class="net"><small>ต้นทุนต่อกล่องที่ใช้</small><b id="s-used">'+f2(t.used)+' บาท</b></div><div class="two"><div class="box"><small>วัตถุดิบรวม</small><b id="s-ing">'+f2(t.ing)+'</b></div><div class="box"><small>รวมที่คำนวณได้</small><b id="s-tot">'+f2(t.tot)+'</b></div><div class="box"><small>กำไร/กล่อง (บาท)</small><b id="s-pf">'+(pf<0?"−":"")+f2(Math.abs(pf))+'</b></div><div class="box"><small>กำไร % ของราคาขาย</small><b id="s-mg">'+(m.price>0?Math.round(pf/m.price*1000)/10:0)+'%</b></div></div>';
+ h+='<div class="box" style="margin-top:10px"><small>ราคาขายที่ควรตั้ง เพื่อให้ได้กำไร <input class="sm" type="number" value="'+C.tg+'" onchange="C.tg=parseFloat(this.value)||0;rcU()" aria-label="กำไรที่ต้องการ"> %</small><b id="s-sug">'+(C.tg<100?f2(t.used/(1-C.tg/100))+' บาท':'-')+'</b></div>';
+ h+='<p class="note">'+(m.cost!=null?'เมนูนี้ใช้ต้นทุนจริง '+f2(m.cost)+' บาทในการคิดกำไรแล้ว':'เมนูนี้ยังใช้กำไร '+m.margin+'% แทนต้นทุนจริง')+'</p><button class="save" onclick="rcSave()">บันทึกและใช้ต้นทุนนี้คิดกำไร</button><div class="toast" id="cmsg" style="display:none"></div>'+(m.cost!=null?'<button class="b2" style="margin-top:10px;width:100%" onclick="rcClear()">เลิกใช้ต้นทุนจริง (กลับไปใช้ 35%)</button>':'');
+ return h+planHtml()}
+function planHtml(){var ms=S.menus.filter(function(m){return m.rc&&m.rc.ings.length});if(!ms.length)return"";
+ var h='<h2>แผนผลิตและรายการซื้อของ</h2><p class="note">ใส่จำนวนกล่องที่จะทำของแต่ละเมนู ระบบรวมรายการซื้อของและสรุปกำไรให้ (แสดงเฉพาะเมนูที่มีวัตถุดิบ)</p><div class="box">';
+ ms.forEach(function(m){h+='<div class="row"><div><b>'+esc(m.name)+'</b></div><div class="r"><input class="sm" type="number" inputmode="numeric" value="'+(m.plan||"")+'" placeholder="0" aria-label="จำนวนกล่อง '+esc(m.name)+'" onchange="plS('+m.id+',this.value)"> กล่อง</div></div>'});
+ return h+'</div><div id="plout">'+planOut()+'</div>'}
+function plS(id,v){S.menus.forEach(function(m){if(m.id===id)m.plan=parseInt(v,10)||0});save();$("plout").innerHTML=planOut()}
+function planOut(){var L={},cost=0,rev=0,bx=0;
+ S.menus.forEach(function(m){var n=m.plan>0?m.plan:0;if(!n||!m.rc||!m.rc.ings.length)return;bx+=n;rev+=n*m.price;cost+=rcT(m).used*n;
+  m.rc.ings.forEach(function(x){var nm=x.n||"ไม่มีชื่อ",k=nm+"|"+x.u,o=L[k]||(L[k]={n:nm,u:x.u||"",b:0,c:0});o.b+=ibuy(x)*n;o.c+=ilc(x)*n})});
+ if(!bx)return"";
+ var h='<h2>รายการซื้อของ ('+fmt(bx)+' กล่อง)</h2>';
+ Object.keys(L).forEach(function(k){var o=L[k];h+='<div class="row"><div><b>'+esc(o.n)+'</b><small>'+f2(o.b)+' '+esc(o.u)+(o.u==="กรัม"&&o.b>=1000?' (≈ '+f2(o.b/1000)+' กก.)':'')+'</small></div><div class="r">'+f2(o.c)+' บาท</div></div>'});
+ var pf=rev-cost;
+ return h+'<div class="two" style="margin-top:12px"><div class="box"><small>ต้นทุนรวม</small><b class="exp">'+fmt(cost)+'</b></div><div class="box"><small>ยอดขายรวม</small><b class="inc">'+fmt(rev)+'</b></div></div><div class="net" style="margin-top:10px"><small>กำไรคาดการณ์จากแผนนี้</small><b>'+(pf<0?"−":"")+fmt(Math.abs(pf))+' บาท</b></div>'}
+function rcS(i,f,v,n){var m=cm();m.rc.ings[i][f]=n?(parseFloat(v)||0):v;save();rcU()}
+function rcO(f,v){var m=cm();m.rc[f]=parseFloat(v)||0;save();rcU()}
+function rcP(v){var m=cm();m.price=parseFloat(v)||0;save();rcU()}
+function rcA(){var m=cm();m.rc.ings.push({n:"",u:"กรัม",bq:1000,bp:0,y:100,uq:0});save();draw()}
+function rcD(i){var m=cm();m.rc.ings.splice(i,1);S.del="";save();draw()}
+function rcSave(){var m=cm(),t=rcT(m);if(!(t.used>0)||!(m.price>0)){var e=$("cmsg");e.style.display="block";e.textContent="ต้องมีทั้งราคาขายและต้นทุนมากกว่า 0";return}
+ m.cost=t.used;m.margin=Math.round((m.price-t.used)/m.price*10000)/100;save();draw();var e2=$("cmsg");e2.style.display="block";e2.textContent="บันทึกแล้ว ✓ กำไร "+f2(m.price-t.used)+" บาท/กล่อง ("+Math.round(m.margin*10)/10+"%) ยอดขายครั้งต่อไปจะใช้ค่านี้"}
+function rcClear(){var m=cm();delete m.cost;m.margin=35;save();draw()}
+function addTx(){
+ var a=parseFloat($("amt").value);if(!(a>0)){$("amt").focus();return}
+ var q=$("qty")?parseInt($("qty").value,10):0;
+ S.tx.push({id:Date.now(),mode:S.mode,type:S.type,cat:S.cat,amt:a,date:$("dt").value||today(),note:$("nt").value.trim(),qty:q>0?q:0});
+ S.month=($("dt").value||today()).slice(0,7);S.date="";S.note="";S.amtv="";save();S.tab="list";draw()}
+function del(id){S.tx=S.tx.filter(function(t){return t.id!==id});S.del="";save();draw()}
+function setMode(m){S.mode=m;S.cat="";S.del="";save();draw()}
+function setType(t){keep();S.type=t;S.cat="";draw()}
+function go(t){S.tab=t;S.del="";P.toast="";draw()}
+function draw(){
+ if((S.mode!=="biz"&&(S.tab==="menu"||S.tab==="cost"))||(S.mode==="biz"&&S.tab==="plan"))S.tab="home";
+ $("app").innerHTML=S.tab==="home"?home():S.tab==="add"?add():S.tab==="menu"?menus():S.tab==="plan"?plan():S.tab==="cost"?costs():list();
+ if(S.tab==="add"&&S.amtv&&$("amt"))$("amt").value=S.amtv;
+ $("nav").innerHTML=(S.mode==="biz"?[["home","ภาพรวม"],["add","บันทึกขาย"],["list","รายการ"],["menu","เมนู"],["cost","ต้นทุน"]]:[["home","ภาพรวม"],["add","เพิ่ม"],["list","รายการ"],["plan","แผน"]]).map(function(x){return '<button class="'+(S.tab===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
+applyRec();draw();
+</script>
+</body>
+</html>
